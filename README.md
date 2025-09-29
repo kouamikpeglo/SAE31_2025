@@ -28,4 +28,4 @@ make jar
 
 ## Crédits
 
-- *[Tarehi](https://grond.iut-fbleau.fr/zaabay)*
+- *[Tarehi Zaabay](https://grond.iut-fbleau.fr/zaabay)*
