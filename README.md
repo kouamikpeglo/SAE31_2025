@@ -7,13 +7,20 @@ Chaque rappel possède un titre, un contenu optionnel, un thème visuel et un ra
 - Pour compiler:
 ```bash
 make
+```
+- Pour executer:
+```bash
+make run
+```
+- Pour la doc:
+```bash
+make javadoc
+```
 
-- pour executer: make run
-
-- pour la doc: make javadoc
-
-- pour lancer depuis l'archiver `jar`: make jar
-
+- Pour lancer depuis l'archiver `jar`:
+```bash
+make jar
+```
 ---
 
 ## Ressources
