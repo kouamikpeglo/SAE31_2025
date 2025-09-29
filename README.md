@@ -15,10 +15,12 @@ Chaque rappel possède un titre, un contenu optionnel, un thème visuel et un ra
 ---
 
 ## Ressources
-- [Documentation Java SE officielle](https://docs.oracle.com/en/java/javase/)  
-- [Consignes du projet (département IUT)](lien_à_remplacer)  
-- [Documentation base de données Oracle](https://docs.oracle.com/en/database/)  
+- [Documentation Java SE officielle](https://iut-fbleau.fr/docs/java/api/allclasses-index.html)  
+- [Consignes du projet ()](https://iut-fbleau.fr/sitebp/doc_consignes/index.php)  
+- [Base de données modèle CRUD](https://dwarves.iut-fbleau.fr/phpmyadmin/index.php?route=%2F&lang=en&token=6f7131377e357e625e72585e25417150&lang=fr)
+
+---
 
 ## Crédits
 
-- [Tarehi](https://grond.iut-fbleau.fr/zaabayy)
+- [Tarehi](https://grond.iut-fbleau.fr/zaabay)
