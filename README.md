@@ -4,7 +4,9 @@ Application Java permettant d’afficher en permanence des rappels compacts et o
 Chaque rappel possède un titre, un contenu optionnel, un thème visuel et un rang pour le tri.  
 
 ## Lancement
-- Pour compiler: make
+- Pour compiler:
+```bash
+make
 
 - pour executer: make run
 
@@ -23,4 +25,4 @@ Chaque rappel possède un titre, un contenu optionnel, un thème visuel et un ra
 
 ## Crédits
 
-- [Tarehi](https://grond.iut-fbleau.fr/zaabay)
+- *[Tarehi]*(https://grond.iut-fbleau.fr/zaabay)
