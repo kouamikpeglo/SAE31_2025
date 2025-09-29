@@ -16,20 +16,18 @@ make run
 ```bash
 make javadoc
 ```
-
 - Pour lancer depuis l'archiver `jar`:
 ```bash
 make jar
 ```
----
 
 ## Ressources
 - [Documentation Java SE officielle](https://iut-fbleau.fr/docs/java/api/allclasses-index.html)  
-- [Consignes du projet ()](https://iut-fbleau.fr/sitebp/doc_consignes/index.php)  
+- [Consignes générales d'un projet](https://iut-fbleau.fr/sitebp/doc_consignes/index.php)  
 - [Base de données modèle CRUD](https://dwarves.iut-fbleau.fr/phpmyadmin/index.php?route=%2F&lang=en&token=6f7131377e357e625e72585e25417150&lang=fr)
 
 ---
 
 ## Crédits
 
-- *[Tarehi]*(https://grond.iut-fbleau.fr/zaabay)
+- *[Tarehi](https://grond.iut-fbleau.fr/zaabay)*
