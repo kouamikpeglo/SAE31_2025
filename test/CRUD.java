@@ -12,6 +12,7 @@ public class CRUD {
 
     private Connection getConn() throws SQLException {
         return DriverManager.getConnection(DBConfig.URL, DBConfig.USER, DBConfig.PASS);
+        // return DriverManager.getConnection("jdbc:mariadb://dwarves.iut-fbleau.fr/benfraj", "benfraj", "554689");
     }
 
 
