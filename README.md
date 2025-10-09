@@ -28,4 +28,6 @@ make jar
 
 ## Crédits
 
+- *[Arwa Benfraj](https://grond.iut-fbleau.fr/benfraj)*
+- *[Kouami Kpeglo](https://grond.iut-fbleau.fr/kpeglo)*
 - *[Tarehi Zaabay](https://grond.iut-fbleau.fr/zaabay)*
