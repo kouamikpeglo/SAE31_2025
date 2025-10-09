@@ -1,0 +1,19 @@
+package fr.iut.fbleau.sae31.controleur;
+
+import fr.iut.fbleau.sae31.view.FenetrePrincipale;
+import javax.swing.*;
+
+/**
+ * Gère les interactions utilisateur.
+ */
+public class Controle {
+    private FenetrePrincipale fenetre;
+
+    public Controle(FenetrePrincipale f) {
+        this.fenetre = f;
+    }
+
+    public void afficherErreur(String message) {
+        JOptionPane.showMessageDialog(fenetre, message, "Erreur", JOptionPane.ERROR_MESSAGE);
+    }
+}
