@@ -2,7 +2,7 @@ package fr.iut.fbleau.sae31.vue;
 
 import javax.swing.*;
 import java.awt.*;
-import fr.iut.fbleau.sae31.controller.Controleur;
+import fr.iut.fbleau.sae31.controleur.Controleur;
 
 /**
  * Fenêtre principale de l’application Papillon.
