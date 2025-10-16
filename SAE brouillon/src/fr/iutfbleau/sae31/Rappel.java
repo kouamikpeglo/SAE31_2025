@@ -1,12 +1,17 @@
 package fr.iutfbleau.sae31;
 
+/**
+ * Représente un rappel avec un titre, un contenu, un thème et un rang.
+ */
 public class Rappel {
+    private int id;
     private String titre;
     private String contenu;
-    private int theme;  // 0 à 4 pour les 5 thèmes
+    private int theme;
     private int rang;
 
-    public Rappel(String titre, String contenu, int theme, int rang) {
+    public Rappel(int id, String titre, String contenu, int theme, int rang) {
+        this.id = 0;
         this.titre = titre;
         this.contenu = contenu;
         this.theme = theme;
@@ -14,13 +19,15 @@ public class Rappel {
     }
 
     // Getters et setters
+    public int getId() { return id; }
     public String getTitre() { return titre; }
     public String getContenu() { return contenu; }
     public int getTheme() { return theme; }
     public int getRang() { return rang; }
 
-    @Override
-    public String toString() {
-        return titre;
-    }
+    public void setTitre(String titre) { this.titre = titre; }
+    public void setContenu(String contenu) { this.contenu = contenu; }
+    public void setTheme(int theme) { this.theme = theme; }
+    public void setRang(int rang) { this.rang = rang; }
 }
+

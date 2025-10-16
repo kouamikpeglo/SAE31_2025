@@ -7,30 +7,43 @@ public class DetailRappelPanel extends JPanel {
     private PapillonFrame parent;
     private Rappel rappel;
 
-    public DetailRappelPanel(PapillonFrame parent) {
+    public DetailRappelPanel(PapillonFrame parent, Rappel r) {
         this.parent = parent;
-        setLayout(new BorderLayout());
-    }
+        this.rappel = r;
+        setLayout(new GridLayout(6, 2, 5, 5));
 
-    public void afficherRappel(Rappel rappel) {
-        this.rappel = rappel;
-        removeAll();
+        JTextField champTitre = new JTextField(rappel.getTitre());
+        JTextArea champContenu = new JTextArea(rappel.getContenu());
+        JComboBox<Integer> comboTheme = new JComboBox<>(new Integer[]{1, 2, 3, 4, 5});
+        comboTheme.setSelectedIndex(rappel.getTheme() - 1);
+        JSpinner spinnerRang = new JSpinner(new SpinnerNumberModel(rappel.getRang(), 1, 100, 1));
 
-        // Affichage des détails
-        JPanel details = new JPanel(new GridLayout(4, 1));
-        details.add(new JLabel("Titre : " + rappel.getTitre()));
-        details.add(new JLabel("Contenu : " + rappel.getContenu()));
-        details.add(new JLabel("Thème : " + rappel.getTheme()));
-        details.add(new JLabel("Rang : " + rappel.getRang()));
+        JButton boutonEnregistrer = new JButton("Enregistrer");
+        boutonEnregistrer.addActionListener(e -> {
+            rappel.setTitre(champTitre.getText());
+            rappel.setContenu(champContenu.getText());
+            rappel.setTheme(comboTheme.getSelectedIndex() + 1);
+            rappel.setRang((int) spinnerRang.getValue());
+            parent.modifierRappel(rappel);
+            CardLayout cl = (CardLayout) getParent().getLayout();
+            cl.show(getParent(), "LISTE_RAPPELS");
+        });
 
-        // Bouton retour
-        JButton btnRetour = new JButton("Retour");
-        btnRetour.addActionListener(e -> parent.showListe());
+        JButton boutonAnnuler = new JButton("Annuler");
+        boutonAnnuler.addActionListener(e -> {
+            CardLayout cl = (CardLayout) getParent().getLayout();
+            cl.show(getParent(), "LISTE_RAPPELS");
+        });
 
-        add(details, BorderLayout.CENTER);
-        add(btnRetour, BorderLayout.SOUTH);
-
-        revalidate();
-        repaint();
+        add(new JLabel("Titre :"));
+        add(champTitre);
+        add(new JLabel("Contenu :"));
+        add(new JScrollPane(champContenu));
+        add(new JLabel("Thème :"));
+        add(comboTheme);
+        add(new JLabel("Rang :"));
+        add(spinnerRang);
+        add(boutonEnregistrer);
+        add(boutonAnnuler);
     }
 }

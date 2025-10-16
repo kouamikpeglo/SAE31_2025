@@ -1,9 +1,24 @@
-compile:
-	mkdir -p build
-	javac -d build src/fr/iutfbleau/sae31/*.java
+SRC_DIR = src
+BUILD_DIR = build
+JAR_NAME = Papillon.jar
+MAIN_CLASS = fr.iutfbleau.sae31.PapillonFrame
+MARIADB_JAR = /export/documents/mariadb-client.jar
 
-run: compile
-	java -cp build fr.iutfbleau.sae31.PapillonFrame
+SOURCES = $(shell find $(SRC_DIR) -name "*.java")
+
+all: compile jar
+
+compile:
+	mkdir -p $(BUILD_DIR)
+	javac -d $(BUILD_DIR) -cp $(MARIADB_JAR) $(SOURCES)
+
+jar: compile
+	jar cvfe $(JAR_NAME) $(MAIN_CLASS) -C $(BUILD_DIR) .
+
+run: jar
+	java -jar $(JAR_NAME)
 
 clean:
-	rm -rf build/*
+	rm -rf $(BUILD_DIR) $(JAR_NAME)
+
+rebuild: clean all

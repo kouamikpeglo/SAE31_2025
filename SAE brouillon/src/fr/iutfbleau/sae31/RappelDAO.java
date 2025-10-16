@@ -1,0 +1,71 @@
+package fr.iutfbleau.sae31;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class RappelDAO {
+    private Connection cnx;
+
+    public RappelDAO() throws SQLException, ClassNotFoundException {
+        Class.forName("org.mariadb.jdbc.Driver");
+        cnx = DriverManager.getConnection(
+            "jdbc:mariadb://dwarves.iut-fbleau.fr/Rappel",
+            "kpeglo",
+            "kpeglo"
+        );
+    }
+
+    public void ajouterRappel(Rappel r) throws SQLException {
+        String sql = "INSERT INTO Rappel (titre, contenu, theme, rang) VALUES (?, ?, ?, ?)";
+        try (PreparedStatement pst = cnx.prepareStatement(sql)) {
+            pst.setString(1, r.getTitre());
+            pst.setString(2, r.getContenu());
+            pst.setInt(3, r.getTheme());
+            pst.setInt(4, r.getRang());
+            pst.executeUpdate();
+        }
+    }
+
+    public List<Rappel> getAllRappels() throws SQLException {
+        List<Rappel> rappels = new ArrayList<>();
+        String sql = "SELECT * FROM Rappel ORDER BY rang";
+        try (Statement st = cnx.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                rappels.add(new Rappel(
+                    rs.getInt("id"),
+                    rs.getString("titre"),
+                    rs.getString("contenu"),
+                    rs.getInt("theme"),
+                    rs.getInt("rang")
+                ));
+            }
+        }
+        return rappels;
+    }
+
+    public void updateRappel(Rappel r) throws SQLException {
+        String sql = "UPDATE Rappel SET titre=?, contenu=?, theme=?, rang=? WHERE id=?";
+        try (PreparedStatement pst = cnx.prepareStatement(sql)) {
+            pst.setString(1, r.getTitre());
+            pst.setString(2, r.getContenu());
+            pst.setInt(3, r.getTheme());
+            pst.setInt(4, r.getRang());
+            pst.setInt(5, r.getId());
+            pst.executeUpdate();
+        }
+    }
+
+    public void deleteRappel(int id) throws SQLException {
+        String sql = "DELETE FROM Rappel WHERE id=?";
+        try (PreparedStatement pst = cnx.prepareStatement(sql)) {
+            pst.setInt(1, id);
+            pst.executeUpdate();
+        }
+    }
+
+    public void close() throws SQLException {
+        if (cnx != null) cnx.close();
+    }
+}

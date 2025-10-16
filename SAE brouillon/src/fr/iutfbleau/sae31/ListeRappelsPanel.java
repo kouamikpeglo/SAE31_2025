@@ -2,51 +2,62 @@ package fr.iutfbleau.sae31;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ListeRappelsPanel extends JPanel {
     private PapillonFrame parent;
-    private DefaultListModel<Rappel> model;
     private JList<Rappel> listeRappels;
+    private DefaultListModel<Rappel> model;
 
     public ListeRappelsPanel(PapillonFrame parent) {
         this.parent = parent;
         setLayout(new BorderLayout());
 
-        // Liste des rappels (exemple avec données fictives)
         model = new DefaultListModel<>();
         listeRappels = new JList<>(model);
         listeRappels.setCellRenderer(new RappelCellRenderer());
-        listeRappels.addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                Rappel selected = listeRappels.getSelectedValue();
-                if (selected != null) {
-                    parent.showDetail(selected);
+
+        JButton boutonSupprimer = new JButton("Supprimer");
+        boutonSupprimer.addActionListener(e -> {
+            Rappel selected = listeRappels.getSelectedValue();
+            if (selected != null) {
+                int confirmation = JOptionPane.showConfirmDialog(this,
+                    "Voulez-vous vraiment supprimer ce rappel ?",
+                    "Confirmation",
+                    JOptionPane.YES_NO_OPTION);
+                if (confirmation == JOptionPane.YES_OPTION) {
+                    parent.supprimerRappel(selected.getId());
                 }
             }
         });
 
-        // Boutons
-        JPanel boutons = new JPanel(new FlowLayout());
-        JButton btnNouveau = new JButton("Nouveau");
-        btnNouveau.addActionListener(e -> parent.showNouveau());
+        JButton boutonModifier = new JButton("Modifier");
+        boutonModifier.addActionListener(e -> {
+            Rappel selected = listeRappels.getSelectedValue();
+            if (selected != null) {
+                parent.afficherDetailRappel(selected);
+            }
+        });
 
-        boutons.add(btnNouveau);
+        JButton boutonNouveau = new JButton("Nouveau Rappel");
+        boutonNouveau.addActionListener(e -> {
+            CardLayout cl = (CardLayout) getParent().getLayout();
+            cl.show(getParent(), "NOUVEAU_RAPPEL");
+        });
+
+        JPanel boutonsPanel = new JPanel(new FlowLayout());
+        boutonsPanel.add(boutonNouveau);
+        boutonsPanel.add(boutonModifier);
+        boutonsPanel.add(boutonSupprimer);
+
         add(new JScrollPane(listeRappels), BorderLayout.CENTER);
-        add(boutons, BorderLayout.SOUTH);
-
-        // Chargement des données fictives
+        add(boutonsPanel, BorderLayout.SOUTH);
     }
 
-    /*private void chargerDonneesFictives() {
-        List<Rappel> rappels = new ArrayList<>();
-        rappels.add(new Rappel("Réunion", "Réunion à 14h en salle A101", 0, 1));
-        rappels.add(new Rappel("Devoir", "Rendre le projet SAE31", 1, 2));
-        rappels.add(new Rappel("Courses", "Acheter du lait et du pain", 2, 3));
-
+    public void mettreAJourListe(List<Rappel> rappels) {
+        model.clear();
         for (Rappel r : rappels) {
             model.addElement(r);
         }
-    }*/
+    }
 }
