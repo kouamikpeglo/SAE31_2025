@@ -80,6 +80,7 @@ public class PapillonFrame extends JFrame {
     try {
         dao.ajouterRappel(r);
         afficherRappels();
+        showListe(); 
     } catch (SQLException e) {
         JOptionPane.showMessageDialog(this,
             "Erreur lors de l'ajout du rappel : " + e.getMessage(),
@@ -142,4 +143,8 @@ public class PapillonFrame extends JFrame {
     CardLayout cl = (CardLayout) mainPanel.getLayout();
     cl.show(mainPanel, "LISTE_RAPPELS");
 }
+
+    public List<Rappel> getRappels() {
+        return rappels;
+    }
 }

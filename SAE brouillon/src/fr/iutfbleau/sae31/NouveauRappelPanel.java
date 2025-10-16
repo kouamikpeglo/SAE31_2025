@@ -61,7 +61,7 @@ public class NouveauRappelPanel extends JPanel {
         gbc.anchor = GridBagConstraints.CENTER;
 
         JPanel boutons = new JPanel(new FlowLayout());
-        JButton btnValider = new JButton("Valider");
+        JButton btnValider = new JButton("Enregistrer");
         btnValider.addActionListener(e -> {
             String titre = txtTitre.getText();
             String contenu = txtContenu.getText();

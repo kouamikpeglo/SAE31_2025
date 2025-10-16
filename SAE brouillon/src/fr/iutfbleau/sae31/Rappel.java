@@ -11,7 +11,7 @@ public class Rappel {
     private int rang;
 
     public Rappel(int id, String titre, String contenu, int theme, int rang) {
-        this.id = 0;
+        this.id = id;
         this.titre = titre;
         this.contenu = contenu;
         this.theme = theme;

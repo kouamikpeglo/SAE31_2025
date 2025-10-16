@@ -5,6 +5,7 @@ import java.awt.*;
 import java.util.List;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Comparator; 
 
 public class ListeRappelsPanel extends JPanel {
     private PapillonFrame parent;
@@ -43,6 +44,11 @@ public class ListeRappelsPanel extends JPanel {
                 if (confirmation == JOptionPane.YES_OPTION) {
                     parent.supprimerRappel(selected.getId());
                 }
+            } else {
+                JOptionPane.showMessageDialog(this,
+                "Veuillez sélectionner un rappel à supprimer.",
+                "Aucun rappel sélectionné",
+                JOptionPane.WARNING_MESSAGE);
             }
         });
 
@@ -62,7 +68,6 @@ public class ListeRappelsPanel extends JPanel {
         });
 
         JPanel boutonsPanel = new JPanel(new FlowLayout());
-        boutonsPanel.add(boutonNouveau);
         boutonsPanel.add(boutonModifier);
         boutonsPanel.add(boutonSupprimer);
 
@@ -72,6 +77,7 @@ public class ListeRappelsPanel extends JPanel {
 
     public void mettreAJourListe(List<Rappel> rappels) {
         model.clear();
+        rappels.sort(Comparator.comparingInt(Rappel::getRang));
         for (Rappel r : rappels) {
             model.addElement(r);
         }

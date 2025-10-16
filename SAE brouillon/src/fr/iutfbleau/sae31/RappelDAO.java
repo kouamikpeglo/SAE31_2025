@@ -23,6 +23,23 @@ public class RappelDAO {
     }
 
     public void ajouterRappel(Rappel r) throws SQLException {
+        // Vérifier si le rang est déjà utilisé
+    String checkSql = "SELECT COUNT(*) FROM Rappel WHERE rang = ?";
+    try (PreparedStatement checkPst = cnx.prepareStatement(checkSql)) {
+        checkPst.setInt(1, r.getRang());
+        ResultSet rs = checkPst.executeQuery();
+        if (rs.next() && rs.getInt(1) > 0) {
+            // Si le rang est déjà utilisé, trouver le prochain rang disponible
+            String maxRangSql = "SELECT MAX(rang) FROM Rappel";
+            try (Statement stmt = cnx.createStatement();
+                 ResultSet maxRs = stmt.executeQuery(maxRangSql)) {
+                if (maxRs.next()) {
+                    int maxRang = maxRs.getInt(1);
+                    r.setRang(maxRang + 1); // Assigner le prochain rang disponible
+                }
+            }
+        }
+    }
         String sql = "INSERT INTO Rappel (titre, contenu, theme, rang) VALUES (?, ?, ?, ?)";
         try (PreparedStatement pst = cnx.prepareStatement(sql)) {
             pst.setString(1, r.getTitre());
@@ -51,6 +68,13 @@ public class RappelDAO {
         return rappels;
     }
 
+    public void recalculerRangs() throws SQLException {
+    String sql = "SET @rank = 0; UPDATE Rappel SET rang = (@rank := @rank + 1) ORDER BY id";
+    try (Statement stmt = cnx.createStatement()) {
+        stmt.executeUpdate(sql);
+    }
+}
+
     public void updateRappel(Rappel r) throws SQLException {
         String sql = "UPDATE Rappel SET titre=?, contenu=?, theme=?, rang=? WHERE id=?";
         try (PreparedStatement pst = cnx.prepareStatement(sql)) {
@@ -67,7 +91,11 @@ public class RappelDAO {
         String sql = "DELETE FROM Rappel WHERE id=?";
         try (PreparedStatement pst = cnx.prepareStatement(sql)) {
             pst.setInt(1, id);
-            pst.executeUpdate();
+            int rowsAffected = pst.executeUpdate();
+            if (rowsAffected == 0) {
+            throw new SQLException("Aucun rappel supprimé. L'ID " + id + " n'existe pas.");
+            }
+            recalculerRangs(); 
         }
     }
 
