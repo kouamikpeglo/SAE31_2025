@@ -16,6 +16,8 @@ public class PapillonFrame extends JFrame {
     public PapillonFrame() {
         setTitle("Papillon - Gestion des Rappels");
         setSize(400, 600);
+        mainPanel = new JPanel(new CardLayout()); // Initialise mainPanel ici
+        add(mainPanel, BorderLayout.CENTER); // Ajoute mainPanel à la fenêtre
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // Désactiver la fermeture par défaut
 
         try {
@@ -41,7 +43,7 @@ public class PapillonFrame extends JFrame {
     // Initialiser l'interface
     private void initUI() {
         // Créer le panneau principal avec CardLayout pour les transitions
-        JPanel mainPanel = new JPanel(new CardLayout());
+        mainPanel = new JPanel(new CardLayout());
         listeRappelsPanel = new ListeRappelsPanel(this); // Passer "this" pour accéder aux méthodes de PapillonFrame
         mainPanel.add(listeRappelsPanel, "LISTE_RAPPELS");
 
@@ -125,10 +127,9 @@ public class PapillonFrame extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            PapillonFrame frame = new PapillonFrame();
-            frame.setVisible(true);
-        });
+        PapillonFrame frame = new PapillonFrame();
+        frame.setVisible(true);
+        
     }
     public void afficherDetailRappel(Rappel r) {
         DetailRappelPanel detailPanel = new DetailRappelPanel(this, r);

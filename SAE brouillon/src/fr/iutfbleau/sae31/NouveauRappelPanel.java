@@ -63,13 +63,11 @@ public class NouveauRappelPanel extends JPanel {
         JPanel boutons = new JPanel(new FlowLayout());
         JButton btnValider = new JButton("Valider");
         btnValider.addActionListener(e -> {
-             String titre = txtTitre.getText();
-             String contenu = txtContenu.getText();
-             int theme = (int) cbTheme.getSelectedItem();
-             int rang = (int) spRang.getValue();
-
+            String titre = txtTitre.getText();
+            String contenu = txtContenu.getText();
+            int theme = (int) cbTheme.getSelectedItem();
+            int rang = (int) spRang.getValue();
             Rappel nouveau = new Rappel(0, titre, contenu, theme, rang);
-
             parent.ajouterNouveauRappel(nouveau); // Appel méthode avec un Rappel
             parent.showListe();                    // Retour à la liste
         });
