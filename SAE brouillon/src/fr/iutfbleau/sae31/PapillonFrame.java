@@ -24,6 +24,7 @@ public class PapillonFrame extends JFrame {
             dao = new RappelDAO();
             rappels = dao.getAllRappels();
             initUI(); // Initialiser l'interface
+            afficherRappels();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this,
                 "Erreur de connexion à la base de données : " + e.getMessage(),
@@ -43,7 +44,7 @@ public class PapillonFrame extends JFrame {
     // Initialiser l'interface
     private void initUI() {
         // Créer le panneau principal avec CardLayout pour les transitions
-        mainPanel = new JPanel(new CardLayout());
+        //mainPanel = new JPanel(new CardLayout());
         listeRappelsPanel = new ListeRappelsPanel(this); // Passer "this" pour accéder aux méthodes de PapillonFrame
         mainPanel.add(listeRappelsPanel, "LISTE_RAPPELS");
 
@@ -58,7 +59,7 @@ public class PapillonFrame extends JFrame {
 
         // Ajouter les composants à la fenêtre
         add(boutonAjouter, BorderLayout.NORTH);
-        add(mainPanel, BorderLayout.CENTER);
+        //add(mainPanel, BorderLayout.CENTER);
     }
 
     // Afficher les rappels (appelé après chaque modification)
