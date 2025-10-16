@@ -7,10 +7,16 @@ import java.util.List;
 public class RappelDAO {
     private Connection cnx;
 
-    public RappelDAO() throws SQLException, ClassNotFoundException {
-        Class.forName("org.mariadb.jdbc.Driver");
+    public RappelDAO() throws SQLException {
+        try {
+            Class.forName("org.mariadb.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new SQLException("Driver MariaDB introuvable.", e);
+        }
+        
         cnx = DriverManager.getConnection(
-            "jdbc:mariadb://dwarves.iut-fbleau.fr/Rappel",
+            "jdbc:mariadb://dwarves.iut-fbleau.fr/kpeglo",
             "kpeglo",
             "kpeglo"
         );

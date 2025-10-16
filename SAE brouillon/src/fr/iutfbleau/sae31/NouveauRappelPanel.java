@@ -63,17 +63,18 @@ public class NouveauRappelPanel extends JPanel {
         JPanel boutons = new JPanel(new FlowLayout());
         JButton btnValider = new JButton("Valider");
         btnValider.addActionListener(e -> {
-            // Création d'un rappel fictif (sans base de données)
-            Rappel r = new Rappel(
-                txtTitre.getText(),
-                txtContenu.getText(),
-                (int) cbTheme.getSelectedItem(),
-                (int) spRang.getValue()
-            );
-            // Ici, tu pourrais ajouter le rappel à la liste (pour l'exemple)
-            parent.showListe();
+             String titre = txtTitre.getText();
+             String contenu = txtContenu.getText();
+             int theme = (int) cbTheme.getSelectedItem();
+             int rang = (int) spRang.getValue();
+
+            Rappel nouveau = new Rappel(0, titre, contenu, theme, rang);
+
+            parent.ajouterNouveauRappel(nouveau); // Appel méthode avec un Rappel
+            parent.showListe();                    // Retour à la liste
         });
 
+       
         JButton btnAnnuler = new JButton("Annuler");
         btnAnnuler.addActionListener(e -> parent.showListe());
 

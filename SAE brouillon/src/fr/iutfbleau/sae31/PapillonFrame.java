@@ -11,6 +11,7 @@ public class PapillonFrame extends JFrame {
     private RappelDAO dao;
     private List<Rappel> rappels;
     private ListeRappelsPanel listeRappelsPanel; // Panneau pour lister les rappels
+    private JPanel mainPanel;
 
     public PapillonFrame() {
         setTitle("Papillon - Gestion des Rappels");
@@ -72,18 +73,17 @@ public class PapillonFrame extends JFrame {
     }
 
     // Ajouter un nouveau rappel
-    public void ajouterNouveauRappel(String titre, String contenu, int theme, int rang) {
-        try {
-            Rappel r = new Rappel(0, titre, contenu, theme, rang);
-            dao.ajouterRappel(r);
-            afficherRappels(); // Rafraîchir la liste
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this,
-                "Erreur lors de l'ajout du rappel : " + e.getMessage(),
-                "Erreur",
-                JOptionPane.ERROR_MESSAGE);
-        }
+    public void ajouterNouveauRappel(Rappel r) {
+    try {
+        dao.ajouterRappel(r);
+        afficherRappels();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this,
+            "Erreur lors de l'ajout du rappel : " + e.getMessage(),
+            "Erreur",
+            JOptionPane.ERROR_MESSAGE);
     }
+}
 
     // Supprimer un rappel
     public void supprimerRappel(int id) {
@@ -136,4 +136,8 @@ public class PapillonFrame extends JFrame {
         CardLayout cl = (CardLayout) mainPanel.getLayout();
         cl.show(mainPanel, "DETAIL_RAPPEL");
     }
+    public void showListe() {
+    CardLayout cl = (CardLayout) mainPanel.getLayout();
+    cl.show(mainPanel, "LISTE_RAPPELS");
+}
 }
