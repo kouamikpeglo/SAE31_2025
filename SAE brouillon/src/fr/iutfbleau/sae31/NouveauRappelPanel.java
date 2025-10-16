@@ -76,6 +76,10 @@ public class NouveauRappelPanel extends JPanel {
         JButton btnAnnuler = new JButton("Annuler");
         btnAnnuler.addActionListener(e -> parent.showListe());
 
+        JButton btnRetour = new JButton("Retour"); // Bouton Retour
+        btnRetour.addActionListener(e -> parent.showListe());
+                
+        boutons.add(btnRetour);
         boutons.add(btnValider);
         boutons.add(btnAnnuler);
         add(boutons, gbc);

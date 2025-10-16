@@ -3,6 +3,8 @@ package fr.iutfbleau.sae31;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class ListeRappelsPanel extends JPanel {
     private PapillonFrame parent;
@@ -16,6 +18,19 @@ public class ListeRappelsPanel extends JPanel {
         model = new DefaultListModel<>();
         listeRappels = new JList<>(model);
         listeRappels.setCellRenderer(new RappelCellRenderer());
+
+
+        listeRappels.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) { // Double-clic
+                    Rappel selectedRappel = listeRappels.getSelectedValue();
+                    if (selectedRappel != null) {
+                        parent.afficherDetailRappel(selectedRappel);
+                    }
+                }
+            }
+        });
 
         JButton boutonSupprimer = new JButton("Supprimer");
         boutonSupprimer.addActionListener(e -> {
@@ -41,6 +56,7 @@ public class ListeRappelsPanel extends JPanel {
 
         JButton boutonNouveau = new JButton("Nouveau Rappel");
         boutonNouveau.addActionListener(e -> {
+            parent.showListe(); 
             CardLayout cl = (CardLayout) getParent().getLayout();
             cl.show(getParent(), "NOUVEAU_RAPPEL");
         });
