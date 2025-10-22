@@ -2,28 +2,30 @@ package fr.iutfbleau.sae31;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
+import java.awt.event.*;
 import java.sql.SQLException;
 import java.util.List;
 
 public class PapillonFrame extends JFrame {
     private RappelDAO dao;
     private List<Rappel> rappels;
-    private ListeRappelsPanel listeRappelsPanel; // Panneau pour lister les rappels
+    private ListeRappelsPanel listeRappelsPanel;
     private JPanel mainPanel;
 
     public PapillonFrame() {
         setTitle("Papillon - Gestion des Rappels");
-        setSize(400, 600);
-        mainPanel = new JPanel(new CardLayout()); // Initialise mainPanel ici
-        add(mainPanel, BorderLayout.CENTER); // Ajoute mainPanel à la fenêtre
-        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // Désactiver la fermeture par défaut
+        setSize(400, 400);
+        setLocationRelativeTo(null); // Centrer la fenêtre
+        setAlwaysOnTop(true);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
+        mainPanel = new JPanel(new CardLayout());
+        add(mainPanel, BorderLayout.CENTER);
 
         try {
             dao = new RappelDAO();
             rappels = dao.getAllRappels();
-            initUI(); // Initialiser l'interface
+            initUI();
             afficherRappels();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this,
@@ -32,41 +34,21 @@ public class PapillonFrame extends JFrame {
                 JOptionPane.ERROR_MESSAGE);
         }
 
-        // Écouteur pour fermer proprement la connexion à la base
-        addWindowListener(new WindowAdapter() {
-            @Override
-            public void windowClosing(WindowEvent e) {
-                fermerApplication();
-            }
-        });
+        // Écouteur de fermeture propre (classe interne nommée)
+        addWindowListener(new FermetureListener());
     }
 
-    // Initialiser l'interface
+    /** Initialiser l'interface */
     private void initUI() {
-        // Créer le panneau principal avec CardLayout pour les transitions
-        //mainPanel = new JPanel(new CardLayout());
-        listeRappelsPanel = new ListeRappelsPanel(this); // Passer "this" pour accéder aux méthodes de PapillonFrame
+        listeRappelsPanel = new ListeRappelsPanel(this);
         mainPanel.add(listeRappelsPanel, "LISTE_RAPPELS");
-
-        // Ajouter un bouton pour ajouter un rappel
-        JButton boutonAjouter = new JButton("Nouveau Rappel");
-        boutonAjouter.addActionListener(e -> {
-            NouveauRappelPanel nouveauPanel = new NouveauRappelPanel(this);
-            mainPanel.add(nouveauPanel, "NOUVEAU_RAPPEL");
-            CardLayout cl = (CardLayout) mainPanel.getLayout();
-            cl.show(mainPanel, "NOUVEAU_RAPPEL");
-        });
-
-        // Ajouter les composants à la fenêtre
-        add(boutonAjouter, BorderLayout.NORTH);
-        //add(mainPanel, BorderLayout.CENTER);
     }
 
-    // Afficher les rappels (appelé après chaque modification)
+    /** Afficher ou mettre à jour la liste des rappels */
     public void afficherRappels() {
         try {
             rappels = dao.getAllRappels();
-            listeRappelsPanel.mettreAJourListe(rappels); // Mettre à jour le panneau de liste
+            listeRappelsPanel.mettreAJourListe(rappels);
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this,
                 "Erreur lors du chargement des rappels : " + e.getMessage(),
@@ -75,25 +57,25 @@ public class PapillonFrame extends JFrame {
         }
     }
 
-    // Ajouter un nouveau rappel
+    /** Ajouter un nouveau rappel */
     public void ajouterNouveauRappel(Rappel r) {
-    try {
-        dao.ajouterRappel(r);
-        afficherRappels();
-        showListe(); 
-    } catch (SQLException e) {
-        JOptionPane.showMessageDialog(this,
-            "Erreur lors de l'ajout du rappel : " + e.getMessage(),
-            "Erreur",
-            JOptionPane.ERROR_MESSAGE);
+        try {
+            dao.ajouterRappel(r);
+            afficherRappels();
+            showListe();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this,
+                "Erreur lors de l'ajout du rappel : " + e.getMessage(),
+                "Erreur",
+                JOptionPane.ERROR_MESSAGE);
+        }
     }
-}
 
-    // Supprimer un rappel
+    /** Supprimer un rappel */
     public void supprimerRappel(int id) {
         try {
             dao.deleteRappel(id);
-            afficherRappels(); // Rafraîchir la liste
+            afficherRappels();
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this,
                 "Erreur lors de la suppression : " + e.getMessage(),
@@ -102,11 +84,11 @@ public class PapillonFrame extends JFrame {
         }
     }
 
-    // Modifier un rappel
+    /** Modifier un rappel */
     public void modifierRappel(Rappel r) {
         try {
             dao.updateRappel(r);
-            afficherRappels(); // Rafraîchir la liste
+            afficherRappels();
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this,
                 "Erreur lors de la modification : " + e.getMessage(),
@@ -115,36 +97,62 @@ public class PapillonFrame extends JFrame {
         }
     }
 
-    // Fermer l'application proprement
+    /** Afficher le détail d’un rappel */
+    public void afficherDetailRappel(Rappel r) {
+        showPanel("DETAIL_RAPPEL", new DetailRappelPanel(this, r));
+    }
+
+    /** Afficher la liste principale */
+    public void showListe() {
+        CardLayout cl = (CardLayout) mainPanel.getLayout();
+        cl.show(mainPanel, "LISTE_RAPPELS");
+    }
+
+    /** Afficher un panneau dans le CardLayout sans doublon */
+    public void showPanel(String name, JPanel panel) {
+        if (!panelExiste(name)) {
+            mainPanel.add(panel, name);
+        }
+        ((CardLayout) mainPanel.getLayout()).show(mainPanel, name);
+    }
+
+    /** Vérifie si un panneau est déjà enregistré dans le CardLayout */
+    private boolean panelExiste(String name) {
+        for (Component c : mainPanel.getComponents()) {
+            if (name.equals(mainPanel.getLayout().toString())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Fermer proprement l’application */
     private void fermerApplication() {
         try {
-            if (dao != null) {
-                dao.close();
-            }
+            if (dao != null) dao.close();
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        dispose(); // Fermer la fenêtre
-        System.exit(0);
+        dispose();
+    }
+
+    /** Getter pour la liste de rappels */
+    public List<Rappel> getRappels() {
+        return rappels;
+    }
+
+    /** Classe interne : écouteur pour la fermeture de la fenêtre */
+    private class FermetureListener extends WindowAdapter {
+        @Override
+        public void windowClosing(WindowEvent e) {
+            fermerApplication();
+        }
     }
 
     public static void main(String[] args) {
-        PapillonFrame frame = new PapillonFrame();
-        frame.setVisible(true);
-        
-    }
-    public void afficherDetailRappel(Rappel r) {
-        DetailRappelPanel detailPanel = new DetailRappelPanel(this, r);
-        mainPanel.add(detailPanel, "DETAIL_RAPPEL");
-        CardLayout cl = (CardLayout) mainPanel.getLayout();
-        cl.show(mainPanel, "DETAIL_RAPPEL");
-    }
-    public void showListe() {
-    CardLayout cl = (CardLayout) mainPanel.getLayout();
-    cl.show(mainPanel, "LISTE_RAPPELS");
-}
-
-    public List<Rappel> getRappels() {
-        return rappels;
+        SwingUtilities.invokeLater(() -> {
+            PapillonFrame frame = new PapillonFrame();
+            frame.setVisible(true);
+        });
     }
 }

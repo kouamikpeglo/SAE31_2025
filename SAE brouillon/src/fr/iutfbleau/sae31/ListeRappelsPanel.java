@@ -5,7 +5,7 @@ import java.awt.*;
 import java.util.List;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.Comparator; 
+import java.util.Comparator;
 
 public class ListeRappelsPanel extends JPanel {
     private PapillonFrame parent;
@@ -15,12 +15,11 @@ public class ListeRappelsPanel extends JPanel {
     public ListeRappelsPanel(PapillonFrame parent) {
         this.parent = parent;
         setLayout(new BorderLayout());
-
         model = new DefaultListModel<>();
         listeRappels = new JList<>(model);
         listeRappels.setCellRenderer(new RappelCellRenderer());
 
-
+        // Écouteur pour le double-clic
         listeRappels.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -33,6 +32,7 @@ public class ListeRappelsPanel extends JPanel {
             }
         });
 
+        // Bouton "Supprimer"
         JButton boutonSupprimer = new JButton("Supprimer");
         boutonSupprimer.addActionListener(e -> {
             Rappel selected = listeRappels.getSelectedValue();
@@ -46,12 +46,13 @@ public class ListeRappelsPanel extends JPanel {
                 }
             } else {
                 JOptionPane.showMessageDialog(this,
-                "Veuillez sélectionner un rappel à supprimer.",
-                "Aucun rappel sélectionné",
-                JOptionPane.WARNING_MESSAGE);
+                    "Veuillez sélectionner un rappel à supprimer.",
+                    "Aucun rappel sélectionné",
+                    JOptionPane.WARNING_MESSAGE);
             }
         });
 
+        // Bouton "Modifier"
         JButton boutonModifier = new JButton("Modifier");
         boutonModifier.addActionListener(e -> {
             Rappel selected = listeRappels.getSelectedValue();
@@ -60,17 +61,19 @@ public class ListeRappelsPanel extends JPanel {
             }
         });
 
-        JButton boutonNouveau = new JButton("Nouveau Rappel");
+        // Bouton "Nouveau Rappel"
+        JButton boutonNouveau = new JButton("Nouveau");
         boutonNouveau.addActionListener(e -> {
-            parent.showListe(); 
-            CardLayout cl = (CardLayout) getParent().getLayout();
-            cl.show(getParent(), "NOUVEAU_RAPPEL");
+            parent.showPanel("NOUVEAU_RAPPEL", new NouveauRappelPanel(parent));
         });
 
+        // Panel pour les boutons
         JPanel boutonsPanel = new JPanel(new FlowLayout());
+        boutonsPanel.add(boutonNouveau);
         boutonsPanel.add(boutonModifier);
         boutonsPanel.add(boutonSupprimer);
 
+        // Ajout des composants au panel principal
         add(new JScrollPane(listeRappels), BorderLayout.CENTER);
         add(boutonsPanel, BorderLayout.SOUTH);
     }

@@ -46,8 +46,28 @@ public class RappelDAO {
             pst.setString(2, r.getContenu());
             pst.setInt(3, r.getTheme());
             pst.setInt(4, r.getRang());
-            pst.executeUpdate();
+            pst.executeUpdate();            
+        }catch (SQLException e) {
+        // Personnalisation du message d'erreur
+        String message = "Erreur lors de l'ajout du rappel : ";
+        if (e.getMessage().toLowerCase().contains("data too long")) {
+            message += "Le champ 'titre' dépasse la longueur maximale autorisée ("
+                       + r.getTitre().length() + " caractères). Veuillez raccourcir le titre.";
+        } else {
+            message += e.getMessage();
         }
+
+        // Affichage/log
+        System.err.println(message);
+        System.err.println("Détails du rappel :");
+        System.err.println(" - Titre (longueur " + r.getTitre().length() + ") : " + r.getTitre());
+        System.err.println(" - Contenu (longueur " + r.getContenu().length() + ") : " + r.getContenu());
+        System.err.println(" - Theme : " + r.getTheme());
+        System.err.println(" - Rang : " + r.getRang());
+
+        // Relancer une exception avec ce message personnalisé
+        throw new SQLException(message, e);
+    }
     }
 
     public List<Rappel> getAllRappels() throws SQLException {
@@ -69,11 +89,13 @@ public class RappelDAO {
     }
 
     public void recalculerRangs() throws SQLException {
-    String sql = "SET @rank = 0; UPDATE Rappel SET rang = (@rank := @rank + 1) ORDER BY id";
-    try (Statement stmt = cnx.createStatement()) {
-        stmt.executeUpdate(sql);
+        try (Statement stmt = cnx.createStatement()) {
+            // Initialiser la variable utilisateur @rank à 0
+            stmt.execute("SET @rank = 0");
+            // Mettre à jour les rangs en utilisant la variable
+            stmt.executeUpdate("UPDATE Rappel SET rang = (@rank := @rank + 1) ORDER BY id");
+        }
     }
-}
 
     public void updateRappel(Rappel r) throws SQLException {
         String sql = "UPDATE Rappel SET titre=?, contenu=?, theme=?, rang=? WHERE id=?";
