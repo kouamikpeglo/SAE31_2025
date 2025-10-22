@@ -34,10 +34,7 @@ public class DetailRappelPanel extends JPanel {
             CardLayout cl = (CardLayout) getParent().getLayout();
             cl.show(getParent(), "LISTE_RAPPELS");
         });
-
-        JButton btnRetour = new JButton("Retour");
-        btnRetour.addActionListener(e -> parent.showListe());
-
+        
         add(new JLabel("Titre :"));
         add(champTitre);
         add(new JLabel("Contenu :"));
@@ -46,7 +43,6 @@ public class DetailRappelPanel extends JPanel {
         add(comboTheme);
         add(new JLabel("Rang :"));
         add(spinnerRang);
-        add(btnRetour);
         add(boutonEnregistrer);
         add(boutonAnnuler);
     }
