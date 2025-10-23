@@ -14,7 +14,7 @@ public class PapillonFrame extends JFrame {
 
     public PapillonFrame() {
         setTitle("Papillon - Gestion des Rappels");
-        setSize(400, 400);
+        setSize(325,250);
         setLocationRelativeTo(null); // Centrer la fenêtre
         setAlwaysOnTop(true);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
