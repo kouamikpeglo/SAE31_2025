@@ -127,14 +127,4 @@ public class PapillonFrame extends JFrame {
     public List<Rappel> getRappels() {
         return rappels;
     }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                PapillonFrame frame = new PapillonFrame();
-                frame.setVisible(true);
-            }
-        });
-    }
 }

@@ -148,4 +148,9 @@ public class ListeRappelsPanel extends JPanel {
             trierRappels(getCritereTri());
         }
     }
+
+    public void filtrerRappels() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'filtrerRappels'");
+    }
 }

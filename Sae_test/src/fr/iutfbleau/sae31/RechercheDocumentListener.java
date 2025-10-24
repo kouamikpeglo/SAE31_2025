@@ -3,15 +3,14 @@
 @           Kouami Kpeglo
 @           Arwa BenFraj */
 
-/** en cours de modification
 package fr.iutfbleau.sae31;
 
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
- * Écouteur pour la barre de recherche.
+ /** Écouteur pour la barre de recherche.
  * Différence : Classe externe dédiée pour éviter les classes anonymes.
- 
+ */
 public class RechercheDocumentListener implements DocumentListener {
     private ListeRappelsPanel panel; // Référence au panel parent
 
@@ -34,4 +33,3 @@ public class RechercheDocumentListener implements DocumentListener {
         panel.filtrerRappels(); // Appelle la méthode de filtrage
     }
 }
-*/
