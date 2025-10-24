@@ -2,12 +2,7 @@ package fr.iutfbleau.sae31;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import java.awt.*;
-import java.awt.event.FocusEvent;
-import java.awt.event.FocusListener;
-
 public class NouveauRappelPanel extends JPanel {
     private PapillonFrame parent;
     private JTextField txtTitre;
@@ -31,23 +26,9 @@ public class NouveauRappelPanel extends JPanel {
         gbc.gridx = 1;
         txtTitre = new JTextField(20);
         // Écouteur pour la validation en temps réel
-        txtTitre.getDocument().addDocumentListener(new DocumentListener() {
-            public void changedUpdate(DocumentEvent e) { validerFormulaire(); }
-            public void removeUpdate(DocumentEvent e) { validerFormulaire(); }
-            public void insertUpdate(DocumentEvent e) { validerFormulaire(); }
-        });
+        txtTitre.getDocument().addDocumentListener(new TitreDocumentListener(this));
         // Écouteur pour le focus pour améliorer l'UX
-        txtTitre.addFocusListener(new FocusListener() {
-            @Override
-            public void focusGained(FocusEvent e) {
-                // Rien à faire
-            }
-            
-            @Override
-            public void focusLost(FocusEvent e) {
-                validerChampTitre();
-            }
-        });
+            txtTitre.addFocusListener(new TitreFocusListener(this));
         add(txtTitre, gbc);
 
         // Contenu
@@ -126,7 +107,7 @@ public class NouveauRappelPanel extends JPanel {
     }
 
     /** Valider visuellement le champ titre */
-    private void validerChampTitre() {
+    void validerChampTitre() {
         String titre = txtTitre.getText().trim();
         
         if (titre.isEmpty()) {
@@ -146,6 +127,8 @@ public class NouveauRappelPanel extends JPanel {
         String contenu = txtContenu.getText().trim();
         int theme = (int) cbTheme.getSelectedItem();
         int rang = (int) spRang.getValue();
+        String date = java.time.LocalDateTime.now().toString();
+        Rappel nouveau = new Rappel(0, titre, contenu, theme, rang, date);
 
         // Validation finale (au cas où)
         if (titre.isEmpty()) {
@@ -158,8 +141,6 @@ public class NouveauRappelPanel extends JPanel {
         }
 
         try {
-            String date = java.time.LocalDateTime.now().toString();
-            Rappel nouveau = new Rappel(0, titre, contenu, theme, rang, date);
             parent.ajouterNouveauRappel(nouveau);
             reinitialiserFormulaire();
             parent.showListe();

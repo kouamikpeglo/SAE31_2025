@@ -1,11 +1,7 @@
 package fr.iutfbleau.sae31;
 
 import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.Comparator;
 
@@ -30,8 +26,8 @@ public class ListeRappelsPanel extends JPanel {
         panneauRechercheEtTri.add(menuTri, BorderLayout.EAST);
 
         // Écouteurs pour la recherche et le tri
-        barreRecherche.getDocument().addDocumentListener(new RechercheDocumentListener());
-        menuTri.addActionListener(new TriActionListener());
+        barreRecherche.getDocument().addDocumentListener(new RechercheDocumentListener(this));
+        menuTri.addActionListener(new TriActionListener(this));
 
         // Liste des rappels
         model = new DefaultListModel<>();
@@ -125,32 +121,9 @@ public class ListeRappelsPanel extends JPanel {
     }
 
     // Classes d'écouteurs pour la recherche et le tri
-    class RechercheDocumentListener implements DocumentListener {
-        @Override
-        public void changedUpdate(DocumentEvent e) {
-            filtrerRappels(getTexteRecherche());
-        }
-
-        @Override
-        public void removeUpdate(DocumentEvent e) {
-            filtrerRappels(getTexteRecherche());
-        }
-
-        @Override
-        public void insertUpdate(DocumentEvent e) {
-            filtrerRappels(getTexteRecherche());
-        }
-    }
-
-    class TriActionListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            trierRappels(getCritereTri());
-        }
-    }
 
     public void filtrerRappels() {
-        // TODO Auto-generated method stub
+        // TODO 
         throw new UnsupportedOperationException("Unimplemented method 'filtrerRappels'");
     }
 }

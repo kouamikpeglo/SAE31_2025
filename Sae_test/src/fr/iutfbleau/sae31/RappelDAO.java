@@ -40,7 +40,7 @@ public class RappelDAO {
             }
         }
     }
-        String sql = "INSERT INTO Rappel (titre, contenu, theme, rang) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO Rappel (titre, contenu, theme, rang, date) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement pst = cnx.prepareStatement(sql)) {
             pst.setString(1, r.getTitre());
             pst.setString(2, r.getContenu());

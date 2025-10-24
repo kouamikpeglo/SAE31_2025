@@ -3,7 +3,7 @@ BUILD_DIR = build
 
 JAR_NAME = Papillon.jar
 
-MAIN_CLASS = fr.iutfbleau.sae31.PapillonFrame
+MAIN_CLASS = fr.iutfbleau.sae31.Main
 
 MARIADB_JAR = /export/documents/mariadb-client.jar
 

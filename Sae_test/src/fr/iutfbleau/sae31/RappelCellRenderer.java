@@ -1,7 +1,9 @@
 package fr.iutfbleau.sae31;
 
 import javax.swing.*;
+import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 import java.awt.*;
 
 /**
@@ -15,7 +17,10 @@ public class RappelCellRenderer extends JPanel implements ListCellRenderer<Rappe
 
     public RappelCellRenderer() {
         setLayout(new BorderLayout(5, 3));
-        setBorder(new EmptyBorder(5, 10, 5, 10));
+        setBorder(new CompoundBorder(
+        new EmptyBorder(5, 5, 5, 5),
+        new LineBorder(Color.GRAY)
+        ));
 
         lblTitre.setFont(lblTitre.getFont().deriveFont(Font.BOLD, 13f));
         lblContenu.setFont(lblContenu.getFont().deriveFont(Font.PLAIN, 11f));
