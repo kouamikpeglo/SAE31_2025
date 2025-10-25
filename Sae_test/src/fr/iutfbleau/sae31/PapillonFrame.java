@@ -10,15 +10,17 @@ public class PapillonFrame extends JFrame {
     private List<Rappel> rappels;
     private ListeRappelsPanel listeRappelsPanel;
     private JPanel mainPanel;
+    private CardLayout cardLayout; // Déclaration de cardLayout
 
     public PapillonFrame() {
-        setTitle("Papillon - Gestion des Rappels");
+        setTitle("Papillon");
         setSize(325, 250);
         setLocationRelativeTo(null);
         setAlwaysOnTop(true);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
-        mainPanel = new JPanel(new CardLayout());
+        cardLayout = new CardLayout(); // Initialisation de cardLayout
+        mainPanel = new JPanel(cardLayout);
         add(mainPanel, BorderLayout.CENTER);
 
         try {
@@ -32,7 +34,6 @@ public class PapillonFrame extends JFrame {
                 "Erreur",
                 JOptionPane.ERROR_MESSAGE);
         }
-
         addWindowListener(new FermetureListener(this));
     }
 
@@ -95,15 +96,14 @@ public class PapillonFrame extends JFrame {
     }
 
     public void showListe() {
-        CardLayout cl = (CardLayout) mainPanel.getLayout();
-        cl.show(mainPanel, "LISTE_RAPPELS");
+        cardLayout.show(mainPanel, "LISTE_RAPPELS");
     }
 
     public void showPanel(String name, JPanel panel) {
         if (!panelExiste(name)) {
             mainPanel.add(panel, name);
         }
-        ((CardLayout) mainPanel.getLayout()).show(mainPanel, name);
+        cardLayout.show(mainPanel, name);
     }
 
     private boolean panelExiste(String name) {
@@ -126,5 +126,11 @@ public class PapillonFrame extends JFrame {
 
     public List<Rappel> getRappels() {
         return rappels;
+    }
+
+    public void showLecture(Rappel rappel) {
+        LectureRappelPanel lecturePanel = new LectureRappelPanel(this, rappel);
+        mainPanel.add(lecturePanel, "LECTURE_RAPPEL");
+        cardLayout.show(mainPanel, "LECTURE_RAPPEL");
     }
 }

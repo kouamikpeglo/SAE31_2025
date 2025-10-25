@@ -3,20 +3,36 @@ package fr.iutfbleau.sae31;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 
+/**
+ * Vérifie le champ titre lors de la perte de focus.
+ * Compatible avec NouveauRappelPanel et DetailRappelPanel.
+ */
 public class TitreFocusListener implements FocusListener {
-    private NouveauRappelPanel panel;
 
+    private NouveauRappelPanel panelNouveau;
+    private DetailRappelPanel panelDetail;
+
+    // Constructeur pour NouveauRappelPanel
     public TitreFocusListener(NouveauRappelPanel panel) {
-        this.panel = panel;
+        this.panelNouveau = panel;
+    }
+
+    // Constructeur pour DetailRappelPanel
+    public TitreFocusListener(DetailRappelPanel panel) {
+        this.panelDetail = panel;
     }
 
     @Override
     public void focusGained(FocusEvent e) {
-        // Ne fait rien
+        // Rien à faire
     }
 
     @Override
     public void focusLost(FocusEvent e) {
-        panel.validerChampTitre();
+        if (panelNouveau != null) {
+            panelNouveau.validerChampTitre();
+        } else if (panelDetail != null) {
+            panelDetail.validerChampTitre();
+        }
     }
 }

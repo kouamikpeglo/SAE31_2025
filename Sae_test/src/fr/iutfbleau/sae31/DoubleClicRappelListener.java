@@ -16,7 +16,7 @@ public class DoubleClicRappelListener extends MouseAdapter {
     public void mouseClicked(MouseEvent e) {
         if (e.getClickCount() == 2 && panel.hasSelectedRappel()) {
             Rappel selectedRappel = panel.getSelectedRappel();
-            parent.afficherDetailRappel(selectedRappel);
+            parent.showLecture(selectedRappel);
         }
     }
 }

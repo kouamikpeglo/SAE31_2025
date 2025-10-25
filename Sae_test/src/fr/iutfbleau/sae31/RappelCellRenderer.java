@@ -18,8 +18,8 @@ public class RappelCellRenderer extends JPanel implements ListCellRenderer<Rappe
     public RappelCellRenderer() {
         setLayout(new BorderLayout(5, 3));
         setBorder(new CompoundBorder(
-        new EmptyBorder(5, 5, 5, 5),
-        new LineBorder(Color.GRAY)
+        new EmptyBorder(0, 0, 0, 0),
+        new LineBorder(Color.WHITE,3)
         ));
 
         lblTitre.setFont(lblTitre.getFont().deriveFont(Font.BOLD, 13f));

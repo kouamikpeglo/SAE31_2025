@@ -4,28 +4,44 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 /**
- * Compte les modifications du champ titre pour activer ou désactiver
- * dynamiquement le bouton de validation dans NouveauRappelPanel.
+ * Écouteur pour le champ titre.
+ * Peut être utilisé dans NouveauRappelPanel ou DetailRappelPanel.
  */
 public class TitreDocumentListener implements DocumentListener {
-    private NouveauRappelPanel panel;
 
+    private NouveauRappelPanel panelNouveau;
+    private DetailRappelPanel panelDetail;
+
+    // Constructeur pour NouveauRappelPanel
     public TitreDocumentListener(NouveauRappelPanel panel) {
-        this.panel = panel;
+        this.panelNouveau = panel;
+    }
+
+    // Constructeur pour DetailRappelPanel
+    public TitreDocumentListener(DetailRappelPanel panel) {
+        this.panelDetail = panel;
     }
 
     @Override
     public void changedUpdate(DocumentEvent e) {
-        panel.validerFormulaire();
+        notifierPanel();
     }
 
     @Override
     public void removeUpdate(DocumentEvent e) {
-        panel.validerFormulaire();
+        notifierPanel();
     }
 
     @Override
     public void insertUpdate(DocumentEvent e) {
-        panel.validerFormulaire();
+        notifierPanel();
+    }
+
+    private void notifierPanel() {
+        if (panelNouveau != null) {
+            panelNouveau.validerFormulaire();
+        } else if (panelDetail != null) {
+            panelDetail.validerFormulaire();
+        }
     }
 }
