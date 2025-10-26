@@ -3,9 +3,35 @@ package fr.iutfbleau.sae31;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+/**
+ * Data Access Object (DAO) pour la gestion des rappels dans une base de données MariaDB.
+ * <p>
+ * Cette classe permet de :
+ * <ul>
+ *     <li>Ajouter un rappel</li>
+ *     <li>Récupérer tous les rappels</li>
+ *     <li>Mettre à jour un rappel</li>
+ *     <li>Supprimer un rappel</li>
+ *     <li>Recalculer les rangs des rappels</li>
+ * </ul>
+ * <p>
+ * La connexion à la base de données est établie lors de la création de l'objet {@code RappelDAO}.
+ * </p>
+ * @author
+ *   Tarehi Zaabay
+ *   Kouami Kpeglo
+ *   Arwa BenFraj
+ * @version 4.0
+ */
 
 public class RappelDAO {
     private Connection cnx;
+
+    /**
+     * Crée un DAO pour les rappels et initialise la connexion à la base MariaDB.
+     *
+     * @throws SQLException si le driver MariaDB est introuvable ou si la connexion échoue
+     */
 
     public RappelDAO() throws SQLException {
         try {
@@ -21,6 +47,17 @@ public class RappelDAO {
             "kpeglo"
         );
     }
+
+    /**
+     * Ajoute un nouveau rappel à la base.
+     * <p>
+     * Si le rang du rappel est déjà utilisé, il assigne automatiquement le prochain rang disponible.
+     * En cas de dépassement de longueur pour le titre ou le contenu, une exception est levée avec un message détaillé.
+     * </p>
+     *
+     * @param r le rappel à ajouter
+     * @throws SQLException si une erreur SQL survient lors de l'insertion
+     */
 
     public void ajouterRappel(Rappel r) throws SQLException {
         // Vérifier si le rang est déjà utilisé
@@ -40,7 +77,7 @@ public class RappelDAO {
             }
         }
     }
-        String sql = "INSERT INTO Rappel (titre, contenu, theme, rang) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO Rappel (titre, contenu, theme, rang, date) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement pst = cnx.prepareStatement(sql)) {
             pst.setString(1, r.getTitre());
             pst.setString(2, r.getContenu());
@@ -70,6 +107,13 @@ public class RappelDAO {
     }
     }
 
+    /**
+     * Retourne tous les rappels présents dans la base, triés par rang croissant.
+     *
+     * @return une liste de rappels
+     * @throws SQLException si une erreur SQL survient lors de la lecture
+     */
+
     public List<Rappel> getAllRappels() throws SQLException {
         List<Rappel> rappels = new ArrayList<>();
         String sql = "SELECT * FROM Rappel ORDER BY rang";
@@ -89,6 +133,12 @@ public class RappelDAO {
         return rappels;
     }
 
+    /**
+     * Recalcule les rangs de tous les rappels en les réindexant de 1 à n selon l'ordre des identifiants.
+     *
+     * @throws SQLException si une erreur SQL survient lors de la mise à jour
+     */
+
     public void recalculerRangs() throws SQLException {
         try (Statement stmt = cnx.createStatement()) {
             // Initialiser la variable utilisateur @rank à 0
@@ -97,6 +147,13 @@ public class RappelDAO {
             stmt.executeUpdate("UPDATE Rappel SET rang = (@rank := @rank + 1) ORDER BY id");
         }
     }
+
+    /**
+     * Met à jour les informations d'un rappel existant dans la base.
+     *
+     * @param r le rappel avec ses nouvelles informations
+     * @throws SQLException si une erreur SQL survient lors de la mise à jour
+     */
 
     public void updateRappel(Rappel r) throws SQLException {
         String sql = "UPDATE Rappel SET titre=?, contenu=?, theme=?, rang=? WHERE id=?";
@@ -110,6 +167,16 @@ public class RappelDAO {
         }
     }
 
+    /**
+     * Supprime un rappel de la base à partir de son identifiant.
+     * <p>
+     * Après suppression, les rangs de tous les rappels restants sont recalculés.
+     * </p>
+     *
+     * @param id l'identifiant du rappel à supprimer
+     * @throws SQLException si l'ID n'existe pas ou si une erreur SQL survient
+     */
+
     public void deleteRappel(int id) throws SQLException {
         String sql = "DELETE FROM Rappel WHERE id=?";
         try (PreparedStatement pst = cnx.prepareStatement(sql)) {
@@ -121,6 +188,12 @@ public class RappelDAO {
             recalculerRangs(); 
         }
     }
+    
+    /**
+     * Ferme la connexion à la base de données.
+     *
+     * @throws SQLException si une erreur survient lors de la fermeture
+     */
 
     public void close() throws SQLException {
         if (cnx != null) cnx.close();

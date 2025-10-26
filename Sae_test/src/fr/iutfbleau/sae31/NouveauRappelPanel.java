@@ -6,9 +6,33 @@ import java.awt.*;
 import java.time.LocalDateTime;
 
 /**
- * Panel pour créer un nouveau rappel.
- * Intègre le choix du thème avec couleurs et la validation du titre.
+ * Panneau pour créer un nouveau rappel.
+ * 
+ * Ce panel permet à l’utilisateur de saisir les informations d’un nouveau rappel :
+ * <ul>
+ *     <li>Titre (champ obligatoire)</li>
+ *     <li>Contenu</li>
+ *     <li>Thème (sélection parmi plusieurs couleurs)</li>
+ *     <li>Rang (valeur numérique de 1 à 100)</li>
+ * </ul>
+ * Le bouton "Enregistrer" n’est activé que si le titre est renseigné. Un bouton "Annuler" permet
+ * de revenir à la liste des rappels.
+ * 
+ * 
+ * L’enregistrement crée un objet {@link Rappel} avec la date de création actuelle et l’ajoute
+ * à la fenêtre principale {@link PapillonFrame}.
+ * 
+ * 
+ * @author
+ *   Tarehi Zaabay
+ *   Kouami Kpeglo
+ *   Arwa BenFraj
+ * @version 7.0
+ * @see PapillonFrame
+ * @see Rappel
+ * @see ThemeRenderer
  */
+
 public class NouveauRappelPanel extends JPanel {
 
     private final PapillonFrame parent;
@@ -17,6 +41,16 @@ public class NouveauRappelPanel extends JPanel {
     private final JComboBox<Integer> cbTheme;
     private final JSpinner spRang;
     private final JButton btnValider;
+
+     /**
+     * Constructeur.
+     * <p>
+     * Initialise le formulaire et configure les écouteurs pour validation en temps réel et
+     * actions des boutons.
+     * </p>
+     *
+     * @param parent la fenêtre principale gérant les panneaux et la liste des rappels
+     */
 
     public NouveauRappelPanel(PapillonFrame parent) {
         this.parent = parent;
@@ -54,7 +88,7 @@ public class NouveauRappelPanel extends JPanel {
 
         gbc.gridx = 1;
         cbTheme = new JComboBox<>(new Integer[]{0, 1, 2, 3, 4});
-        cbTheme.setRenderer(new ThemeRenderer()); // Utilisation du ThemeRenderer externe
+        cbTheme.setRenderer(new ThemeRenderer());
         add(cbTheme, gbc);
 
         // Rang
@@ -99,8 +133,13 @@ public class NouveauRappelPanel extends JPanel {
         validerFormulaire();
     }
 
-    /** Valider le formulaire en temps réel */
-    void validerFormulaire() {
+    /**
+     * Valide le formulaire en temps réel.
+     * <p>
+     * Active ou désactive le bouton "Enregistrer" selon que le champ titre est renseigné ou non.
+     * </p>
+     */
+        void validerFormulaire() {
         String titre = txtTitre.getText().trim();
         boolean titreValide = !titre.isEmpty();
 
@@ -109,7 +148,14 @@ public class NouveauRappelPanel extends JPanel {
         validerChampTitre();
     }
 
-    /** Valider visuellement le champ titre */
+    /**
+     * Valide visuellement le champ titre.
+     * <p>
+     * Si le champ titre est vide, un contour rouge est appliqué et un tooltip d’avertissement est affiché.
+     * Sinon, le contour redevient gris et le tooltip est supprimé.
+     * </p>
+     */
+
     void validerChampTitre() {
         String titre = txtTitre.getText().trim();
 
@@ -122,8 +168,16 @@ public class NouveauRappelPanel extends JPanel {
         }
     }
 
-    /** Enregistrer le rappel */
-    private void enregistrerRappel() {
+    /**
+     * Crée et enregistre un nouveau rappel.
+     * <p>
+     * Vérifie que le titre est renseigné, crée un {@link Rappel}, l’ajoute via
+     * {@link PapillonFrame#ajouterNouveauRappel(Rappel)} et réinitialise le formulaire.
+     * En cas d’erreur, affiche un message d’erreur.
+     * </p>
+     */
+
+        private void enregistrerRappel() {
         String titre = txtTitre.getText().trim();
         String contenu = txtContenu.getText().trim();
         int theme = (int) cbTheme.getSelectedItem();
@@ -153,8 +207,15 @@ public class NouveauRappelPanel extends JPanel {
         }
     }
 
-    /** Réinitialiser le formulaire */
-    protected void reinitialiserFormulaire() {
+    /**
+     * Réinitialise le formulaire.
+     * <p>
+     * Vide le champ titre et contenu, remet le thème et le rang à leurs valeurs par défaut,
+     * et valide le formulaire pour désactiver le bouton si nécessaire.
+     * </p>
+     */
+    
+     protected void reinitialiserFormulaire() {
         txtTitre.setText("");
         txtContenu.setText("");
         cbTheme.setSelectedIndex(0);

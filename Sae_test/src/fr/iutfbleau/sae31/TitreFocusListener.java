@@ -4,27 +4,51 @@ import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 
 /**
- * Vérifie le champ titre lors de la perte de focus.
- * Compatible avec NouveauRappelPanel et DetailRappelPanel.
+ * Écouteur de perte de focus pour le champ titre d'un rappel.
+ * <p>
+ * Cette classe implémente {@link FocusListener} et permet de vérifier et valider
+ * le contenu du champ titre lorsqu'il perd le focus. Elle est compatible avec
+ * {@link NouveauRappelPanel} et {@link DetailRappelPanel}.
+ * </p>
+ * <p>
+ * Lors de la perte de focus, la méthode {@code validerChampTitre()} du panel associé
+ * est appelée pour effectuer les vérifications nécessaires.
+ * </p>
+ * @author
+ *   Tarehi Zaabay
+ *   Kouami Kpeglo
+ *   Arwa BenFraj
+ * @version 1.0
  */
 public class TitreFocusListener implements FocusListener {
 
+    /** Panel associé pour la création d'un nouveau rappel */
     private NouveauRappelPanel panelNouveau;
+
+    /** Panel associé pour la modification d'un rappel existant */
     private DetailRappelPanel panelDetail;
 
-    // Constructeur pour NouveauRappelPanel
+    /**
+     * Crée un écouteur pour un {@link NouveauRappelPanel}.
+     *
+     * @param panel le panel de création de rappel
+     */
     public TitreFocusListener(NouveauRappelPanel panel) {
         this.panelNouveau = panel;
     }
 
-    // Constructeur pour DetailRappelPanel
+    /**
+     * Crée un écouteur pour un {@link DetailRappelPanel}.
+     *
+     * @param panel le panel de modification de rappel
+     */
     public TitreFocusListener(DetailRappelPanel panel) {
         this.panelDetail = panel;
     }
 
     @Override
     public void focusGained(FocusEvent e) {
-        // Rien à faire
+        // Pas d'action à la prise de focus
     }
 
     @Override
