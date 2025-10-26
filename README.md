@@ -16,9 +16,13 @@ make run
 ```bash
 make javadoc
 ```
-- Pour **lancer** depuis l'archive `jar`:
+- Pour **créer** l'archive `jar`:
 ```bash
 make jar
+```
+- Pour **lancer** depuis l'archive `jar`:
+```bash
+make run-jar
 ```
 
 ## Ressources

@@ -1,63 +1,63 @@
 ### VARIABLES ###
-
-# Commande pour la compilation Java
 JC = javac
-JCFLAGS = -encoding UTF-8 -implicit:none
-
-# Commande pour l'exécution Java
+JFLAGS = -encoding UTF-8 -implicit:none
 JVM = java
-JVMFLAGS = 
 
-# Répertoire source
 SRCDIR = src
-SRC_PKG = fr/iutfbleau/sae31
-
-# Répertoire de compilation
-BUILDDIR = build
-
-# Package principal
-PACKAGE = fr.iutfbleau.sae31
-
-# Chemin du JAR MariaDB
-MARIADB_JAR = /home/kouami/Documents/CoursDev/DevJava/SAE31_2025/Sae_test/mariadb-java-client-3.5.6.jar
-
-# Répertoire de la doc
+OUTDIR = build
 DOCDIR = doc
+LIBDIR = lib
+JAR = Papillon.jar
+MAIN = fr.iutfbleau.sae31.Main
+DRIVER = $(LIBDIR)/mariadb-client.jar
 
-### REGLES ESSENTIELLES ###
+# Tous les fichiers sources Java du projet
+SRC = $(shell find $(SRCDIR)/fr/iutfbleau/sae31 -type f -name "*.java")
 
-# Créer le répertoire de compilation
-${BUILDDIR}:
-	@mkdir -p ${BUILDDIR}
+### REGLES PRINCIPALES ###
 
-# Compiler toutes les classes du package
-classes: ${BUILDDIR}
-	${JC} ${JCFLAGS} -cp "${MARIADB_JAR}" -d ${BUILDDIR} ${SRCDIR}/${SRC_PKG}/*.java
+# Compilation de tout le projet
+all: $(OUTDIR)
+	@echo "Compilation du projet..."
+	$(JC) $(JFLAGS) -d $(OUTDIR) -cp "$(OUTDIR):$(DRIVER)" $(SRC)
+	@echo "Compilation terminée."
 
-# Générer la Javadoc
-javadoc:
-	javadoc -d ${DOCDIR} -sourcepath ${SRCDIR} ${PACKAGE}
+# Créer le répertoire de sortie si nécessaire
+$(OUTDIR):
+	mkdir -p $(OUTDIR)
 
-# Exécuter l'application
-run: classes
-	${JVM} -cp "${BUILDDIR}:${MARIADB_JAR}" ${PACKAGE}.Main
+# Exécution de l'application directement depuis le build
+run: all
+	$(JVM) -cp "$(OUTDIR):$(DRIVER)" $(MAIN)
 
-# Créer un JAR exécutable
-jar: classes
-	jar cvfe Papillon.jar ${PACKAGE}.Main -C ${BUILDDIR} .
+# Création d'un JAR exécutable
+jar: all
+	@echo "Création du JAR..."
+	@echo "Manifest-Version: 1.0" > MANIFEST.MF
+	@echo "Class-Path: $(DRIVER)" >> MANIFEST.MF
+	@echo "Main-Class: $(MAIN)" >> MANIFEST.MF
+	jar cfm $(JAR) MANIFEST.MF -C $(OUTDIR) .
+	@rm MANIFEST.MF
+	@echo "JAR créé avec succès : $(JAR)"
 
-# Exécuter le JAR
+# Exécution directement depuis le JAR
 run-jar: jar
-	${JVM} -cp Papillon.jar:${MARIADB_JAR} ${PACKAGE}.Main
+	$(JVM) -cp "$(JAR):$(DRIVER)" $(MAIN)
 
-# Nettoyer les fichiers compilés
+# Nettoyage complet (supprime build, doc et jar)
 clean:
-	-rm -rf ${BUILDDIR}
+	rm -rf $(OUTDIR) $(DOCDIR) $(JAR)
 
-# Nettoyer tout y compris le JAR
-mrproper: clean
-	-rm -f Papillon.jar
+# Nettoyage complet + dossier tmp
+clean-all:
+	rm -rf $(OUTDIR) $(DOCDIR) $(JAR) tmp/*
+
+# Génération de la documentation Javadoc
+javadoc: all
+	mkdir -p $(DOCDIR)
+	javadoc -encoding UTF-8 -d $(DOCDIR) -cp "$(OUTDIR):$(DRIVER)" -sourcepath $(SRCDIR) fr.iutfbleau.sae31
+	@echo "Documentation générée dans $(DOCDIR)."
 
 ### BUTS FACTICES ###
-.PHONY: classes javadoc run jar run-jar clean mrproper
+.PHONY: all run jar run-jar clean clean-all doc
 ### FIN DU MAKEFILE ###
